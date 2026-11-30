@@ -49,6 +49,16 @@ Check out with full history so tags are available:
     fetch-depth: 0
 ```
 
+## Customer setup
+
+This action pushes its release tag as the **P6M Ybor GitHub App** (`p6m-ybor[bot]`).
+If the repository uses GitHub Rulesets that restrict tag creation or block direct pushes,
+add the app as a bypass entity first, or the push is rejected:
+
+- [Allow P6M Ybor Automation Through Rulesets](https://developer.p6m.dev/docs/setup/scm/github/p6m-ybor-ruleset-bypass)
+
+The calling workflow also needs `id-token: write` (see [Required permissions](#required-permissions)) so the action can exchange its OIDC token for the app credential.
+
 ## The version file
 
 A single line containing the prefix and the `major.minor` line:
